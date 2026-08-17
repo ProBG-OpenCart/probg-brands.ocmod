@@ -107,6 +107,7 @@ class ControllerExtensionModuleProbgBrands extends Controller {
 
         $description = isset($setting['module_description'][$language_id]) && is_array($setting['module_description'][$language_id]) ? $setting['module_description'][$language_id] : array();
         $data['heading_title'] = isset($description['title']) && trim((string)$description['title']) !== '' ? trim((string)$description['title']) : $this->language->get('heading_title');
+        $data['description'] = isset($description['description']) ? trim((string)$description['description']) : '';
         $data['show_title'] = !isset($setting['show_title']) || !empty($setting['show_title']);
         $data['show_name'] = !empty($setting['show_name']);
         $data['layout_mode'] = isset($setting['layout_mode']) && $setting['layout_mode'] === 'carousel' ? 'carousel' : 'grid';
