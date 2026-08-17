@@ -17,6 +17,7 @@ $_['text_name_order'] = 'По име';
 
 $_['entry_name'] = 'Име на модула';
 $_['entry_title'] = 'Заглавие';
+$_['entry_description'] = 'Описание';
 $_['entry_show_title'] = 'Покажи заглавието';
 $_['entry_manufacturer_mode'] = 'Източник на марки';
 $_['entry_manufacturers'] = 'Марки';
