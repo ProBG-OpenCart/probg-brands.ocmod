@@ -223,6 +223,7 @@ class ControllerExtensionModuleProbgBrands extends Controller {
 
         foreach ($this->request->post['module_description'] as $language_id => $description) {
             $this->request->post['module_description'][$language_id]['title'] = isset($description['title']) ? trim((string)$description['title']) : '';
+            $this->request->post['module_description'][$language_id]['description'] = isset($description['description']) ? trim((string)$description['description']) : '';
         }
     }
 
