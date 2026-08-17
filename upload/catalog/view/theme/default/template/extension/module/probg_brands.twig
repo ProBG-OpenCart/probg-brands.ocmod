@@ -3,6 +3,10 @@
     <h2 class="probg-brands__title">{{ heading_title }}</h2>
   {% endif %}
 
+  {% if description %}
+    <div class="probg-brands__description">{{ description }}</div>
+  {% endif %}
+
   {% if layout_mode == 'carousel' %}
     <div class="probg-brands__carousel" data-probg-brands-carousel data-autoplay="{{ carousel_autoplay }}" data-interval="{{ carousel_interval }}" data-loop="{{ carousel_loop }}">
       <button type="button" class="probg-brands__nav probg-brands__nav--prev" data-probg-brands-prev aria-label="{{ text_previous }}">
