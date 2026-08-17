@@ -1,0 +1,285 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-probg-brands" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+      <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+      </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-tags"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-probg-brands" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-name">{{ entry_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control" />
+              {% if error_name %}<div class="text-danger">{{ error_name }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_title }}</label>
+            <div class="col-sm-10">
+              <ul class="nav nav-tabs" id="language">
+                {% for language in languages %}
+                  <li><a href="#language{{ language.language_id }}" data-toggle="tab"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}" /> {{ language.name }}</a></li>
+                {% endfor %}
+              </ul>
+              <div class="tab-content">
+                {% for language in languages %}
+                  <div class="tab-pane" id="language{{ language.language_id }}">
+                    <input type="text" name="module_description[{{ language.language_id }}][title]" value="{{ module_description[language.language_id] is defined ? module_description[language.language_id].title : '' }}" placeholder="{{ entry_title }}" class="form-control" />
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-show-title">{{ entry_show_title }}</label>
+            <div class="col-sm-10">
+              <select name="show_title" id="input-show-title" class="form-control">
+                <option value="1"{% if show_title %} selected="selected"{% endif %}>{{ text_yes }}</option>
+                <option value="0"{% if not show_title %} selected="selected"{% endif %}>{{ text_no }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-manufacturer-mode">{{ entry_manufacturer_mode }}</label>
+            <div class="col-sm-10">
+              <select name="manufacturer_mode" id="input-manufacturer-mode" class="form-control">
+                <option value="selected"{% if manufacturer_mode == 'selected' %} selected="selected"{% endif %}>{{ text_selected }}</option>
+                <option value="all"{% if manufacturer_mode == 'all' %} selected="selected"{% endif %}>{{ text_all }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="manufacturer-selection">
+            <label class="col-sm-2 control-label" for="input-manufacturer"><span data-toggle="tooltip" title="{{ help_manufacturers }}">{{ entry_manufacturers }}</span></label>
+            <div class="col-sm-10">
+              <input type="text" name="manufacturer" value="" placeholder="{{ entry_manufacturers }}" id="input-manufacturer" class="form-control" autocomplete="off" />
+              <div id="manufacturer-list" class="well well-sm" style="height: 220px; overflow: auto; margin-top: 10px;">
+                {% for manufacturer in selected_manufacturers %}
+                  <div id="manufacturer-{{ manufacturer.manufacturer_id }}" class="probg-brand-row" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                    <input type="hidden" name="manufacturer_ids[]" value="{{ manufacturer.manufacturer_id }}" />
+                    <span class="probg-brand-name" style="flex:1;">{{ manufacturer.name }}</span>
+                    <button type="button" class="btn btn-default btn-xs brand-up" title="{{ button_up }}"><i class="fa fa-arrow-up"></i></button>
+                    <button type="button" class="btn btn-default btn-xs brand-down" title="{{ button_down }}"><i class="fa fa-arrow-down"></i></button>
+                    <button type="button" class="btn btn-danger btn-xs brand-remove" title="{{ button_remove }}"><i class="fa fa-times"></i></button>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-only-with-products"><span data-toggle="tooltip" title="{{ help_only_with_products }}">{{ entry_only_with_products }}</span></label>
+            <div class="col-sm-10">
+              <select name="only_with_products" id="input-only-with-products" class="form-control">
+                <option value="1"{% if only_with_products %} selected="selected"{% endif %}>{{ text_yes }}</option>
+                <option value="0"{% if not only_with_products %} selected="selected"{% endif %}>{{ text_no }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-hide-without-image">{{ entry_hide_without_image }}</label>
+            <div class="col-sm-10">
+              <select name="hide_without_image" id="input-hide-without-image" class="form-control">
+                <option value="1"{% if hide_without_image %} selected="selected"{% endif %}>{{ text_yes }}</option>
+                <option value="0"{% if not hide_without_image %} selected="selected"{% endif %}>{{ text_no }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-show-name">{{ entry_show_name }}</label>
+            <div class="col-sm-10">
+              <select name="show_name" id="input-show-name" class="form-control">
+                <option value="1"{% if show_name %} selected="selected"{% endif %}>{{ text_yes }}</option>
+                <option value="0"{% if not show_name %} selected="selected"{% endif %}>{{ text_no }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-layout-mode">{{ entry_layout_mode }}</label>
+            <div class="col-sm-10">
+              <select name="layout_mode" id="input-layout-mode" class="form-control">
+                <option value="grid"{% if layout_mode == 'grid' %} selected="selected"{% endif %}>{{ text_grid }}</option>
+                <option value="carousel"{% if layout_mode == 'carousel' %} selected="selected"{% endif %}>{{ text_carousel }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="{{ help_image_size }}">{{ entry_image_size }}</span></label>
+            <div class="col-sm-5">
+              <div class="input-group"><span class="input-group-addon">W</span><input type="number" min="1" max="2000" name="image_width" value="{{ image_width }}" class="form-control" /></div>
+            </div>
+            <div class="col-sm-5">
+              <div class="input-group"><span class="input-group-addon">H</span><input type="number" min="1" max="2000" name="image_height" value="{{ image_height }}" class="form-control" /></div>
+            </div>
+            {% if error_image_size %}<div class="col-sm-offset-2 col-sm-10 text-danger">{{ error_image_size }}</div>{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-limit"><span data-toggle="tooltip" title="{{ help_limit }}">{{ entry_limit }}</span></label>
+            <div class="col-sm-10">
+              <input type="number" min="0" max="1000" name="limit" value="{{ limit }}" id="input-limit" class="form-control" />
+              {% if error_limit %}<div class="text-danger">{{ error_limit }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-group" id="sort-order-group">
+            <label class="col-sm-2 control-label" for="input-sort-order-mode">{{ entry_sort_order_mode }}</label>
+            <div class="col-sm-10">
+              <select name="sort_order_mode" id="input-sort-order-mode" class="form-control">
+                <option value="catalog"{% if sort_order_mode == 'catalog' %} selected="selected"{% endif %}>{{ text_catalog_order }}</option>
+                <option value="name"{% if sort_order_mode == 'name' %} selected="selected"{% endif %}>{{ text_name_order }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_columns_desktop }} / {{ entry_columns_tablet }} / {{ entry_columns_mobile }}</label>
+            <div class="col-sm-3"><input type="number" min="1" max="12" name="columns_desktop" value="{{ columns_desktop }}" class="form-control" /></div>
+            <div class="col-sm-3"><input type="number" min="1" max="12" name="columns_tablet" value="{{ columns_tablet }}" class="form-control" /></div>
+            <div class="col-sm-4"><input type="number" min="1" max="12" name="columns_mobile" value="{{ columns_mobile }}" class="form-control" /></div>
+            {% if error_columns %}<div class="col-sm-offset-2 col-sm-10 text-danger">{{ error_columns }}</div>{% endif %}
+          </div>
+
+          <div id="carousel-settings">
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-carousel-autoplay">{{ entry_carousel_autoplay }}</label>
+              <div class="col-sm-10">
+                <select name="carousel_autoplay" id="input-carousel-autoplay" class="form-control">
+                  <option value="1"{% if carousel_autoplay %} selected="selected"{% endif %}>{{ text_yes }}</option>
+                  <option value="0"{% if not carousel_autoplay %} selected="selected"{% endif %}>{{ text_no }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-carousel-interval"><span data-toggle="tooltip" title="{{ help_carousel_interval }}">{{ entry_carousel_interval }}</span></label>
+              <div class="col-sm-10">
+                <input type="number" min="1000" max="60000" step="500" name="carousel_interval" value="{{ carousel_interval }}" id="input-carousel-interval" class="form-control" />
+                {% if error_interval %}<div class="text-danger">{{ error_interval }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-carousel-loop">{{ entry_carousel_loop }}</label>
+              <div class="col-sm-10">
+                <select name="carousel_loop" id="input-carousel-loop" class="form-control">
+                  <option value="1"{% if carousel_loop %} selected="selected"{% endif %}>{{ text_yes }}</option>
+                  <option value="0"{% if not carousel_loop %} selected="selected"{% endif %}>{{ text_no }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="status" id="input-status" class="form-control">
+                <option value="1"{% if status %} selected="selected"{% endif %}>{{ text_enabled }}</option>
+                <option value="0"{% if not status %} selected="selected"{% endif %}>{{ text_disabled }}</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+$('#language a:first').tab('show');
+
+function updateBrandModeFields() {
+    var selectedMode = $('#input-manufacturer-mode').val() === 'selected';
+    $('#manufacturer-selection').toggle(selectedMode);
+    $('#sort-order-group').toggle(!selectedMode);
+}
+
+function updateCarouselFields() {
+    $('#carousel-settings').toggle($('#input-layout-mode').val() === 'carousel');
+}
+
+$('#input-manufacturer-mode').on('change', updateBrandModeFields);
+$('#input-layout-mode').on('change', updateCarouselFields);
+updateBrandModeFields();
+updateCarouselFields();
+
+$('input[name=\'manufacturer\']').autocomplete({
+    'source': function(request, response) {
+        $.ajax({
+            url: '{{ manufacturer_autocomplete|replace({'&amp;':'&'}) }}&filter_name=' + encodeURIComponent(request),
+            dataType: 'json',
+            success: function(json) {
+                response($.map(json, function(item) {
+                    return {
+                        label: item.name,
+                        value: item.manufacturer_id
+                    };
+                }));
+            }
+        });
+    },
+    'select': function(item) {
+        $(this).val('');
+
+        if ($('#manufacturer-' + item.value).length) {
+            return;
+        }
+
+        var html = '<div id="manufacturer-' + item.value + '" class="probg-brand-row" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">';
+        html += '<input type="hidden" name="manufacturer_ids[]" value="' + item.value + '" />';
+        html += '<span class="probg-brand-name" style="flex:1;"></span>';
+        html += '<button type="button" class="btn btn-default btn-xs brand-up" title="{{ button_up|escape('js') }}"><i class="fa fa-arrow-up"></i></button>';
+        html += '<button type="button" class="btn btn-default btn-xs brand-down" title="{{ button_down|escape('js') }}"><i class="fa fa-arrow-down"></i></button>';
+        html += '<button type="button" class="btn btn-danger btn-xs brand-remove" title="{{ button_remove|escape('js') }}"><i class="fa fa-times"></i></button>';
+        html += '</div>';
+
+        $('#manufacturer-list').append(html);
+        $('#manufacturer-' + item.value + ' .probg-brand-name').text(item.label);
+    }
+});
+
+$('#manufacturer-list').on('click', '.brand-remove', function() {
+    $(this).closest('.probg-brand-row').remove();
+});
+
+$('#manufacturer-list').on('click', '.brand-up', function() {
+    var row = $(this).closest('.probg-brand-row');
+    var previous = row.prev('.probg-brand-row');
+    if (previous.length) {
+        row.insertBefore(previous);
+    }
+});
+
+$('#manufacturer-list').on('click', '.brand-down', function() {
+    var row = $(this).closest('.probg-brand-row');
+    var next = row.next('.probg-brand-row');
+    if (next.length) {
+        row.insertAfter(next);
+    }
+});
+//--></script>
+{{ footer }}
