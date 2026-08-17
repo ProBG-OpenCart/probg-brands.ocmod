@@ -102,7 +102,20 @@ Carousel режимът е реализиран с чист JavaScript и под
 
 ## Съвместимост
 
-Архитектурата е разработена за **OpenCart 3.x**. Реален install/upgrade тест върху конкретните поддържани версии трябва да се изпълни преди stable release.
+Извършена е code-level проверка спрямо официалния код на **OpenCart 3.0.3.7** и **OpenCart 3.0.3.9**.
+
+Потвърдени са използваните интерфейси за:
+
+- `setting/module` — създаване, редакция и изтриване на module instances;
+- `catalog/manufacturer` в администрацията и catalog частта;
+- `user/user_group::addPermission()`;
+- `Document::addStyle()` и `Document::addScript()`;
+- Twig 2.x шаблони и стандартния OpenCart autocomplete;
+- Extension Installer директориите, използвани от пакета.
+
+Модулът не използва API или структура, които са налични само в OpenCart 3.0.3.9, затова текущият код е съвместим на архитектурно ниво с **3.0.3.7**.
+
+Преди stable release остава реален install/frontend тест върху чиста инсталация на всяка официално поддържана версия.
 
 ## Лиценз
 
