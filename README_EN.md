@@ -72,7 +72,20 @@ The module creates no custom tables. Module instances and settings are stored us
 
 ## Compatibility
 
-The architecture targets **OpenCart 3.x**. A real installation/upgrade test on the exact supported versions is required before a stable release.
+A code-level compatibility review has been completed against the official **OpenCart 3.0.3.7** and **OpenCart 3.0.3.9** source code.
+
+The following interfaces used by the module were verified:
+
+- `setting/module` module instance storage;
+- admin and catalog `catalog/manufacturer` models;
+- `user/user_group::addPermission()`;
+- `Document::addStyle()` and `Document::addScript()`;
+- Twig 2.x templates and the standard OpenCart autocomplete implementation;
+- Extension Installer directories used by the package.
+
+The module does not rely on APIs or structures introduced only in OpenCart 3.0.3.9, so the current implementation is architecturally compatible with **OpenCart 3.0.3.7**.
+
+A real installation and storefront test on each officially supported version is still required before a stable release.
 
 ## License
 
