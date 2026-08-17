@@ -13,6 +13,7 @@ Current development version: **0.1.0**
 - uses standard OpenCart manufacturers without duplicating brand data;
 - links every logo to `product/manufacturer/info`;
 - **Selected brands** mode with autocomplete search;
+- automatically shows all manufacturers when no brands are selected;
 - manual ordering for selected brands;
 - **All brands** mode;
 - all-brand sorting by manufacturer `sort_order` or name;
@@ -43,6 +44,8 @@ Current development version: **0.1.0**
 ## Brand source
 
 **Selected brands** lets the administrator add specific manufacturers using autocomplete. The list order is preserved on the storefront.
+
+If **Selected brands** is active but the list is empty, the module automatically falls back to all manufacturers available in the current store. An empty selection therefore never produces an empty storefront block.
 
 **All brands** automatically loads manufacturers available to the current store and can sort them by OpenCart `sort_order` or by name.
 
