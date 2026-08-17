@@ -35,7 +35,7 @@ $_['entry_carousel_interval'] = 'Interval';
 $_['entry_carousel_loop'] = 'Infinite loop';
 $_['entry_status'] = 'Status';
 
-$_['help_manufacturers'] = 'Start typing a manufacturer name and add the required brands. The list order is used in “Selected brands” mode.';
+$_['help_manufacturers'] = 'Start typing a manufacturer name and add the required brands. The list order is used in “Selected brands” mode. If no brands are selected, all brands are shown automatically on the storefront.';
 $_['help_only_with_products'] = 'Only manufacturers with at least one active and currently available product in the current store are shown.';
 $_['help_image_size'] = 'Maximum width and height used for resized logos.';
 $_['help_limit'] = '0 means no limit.';
