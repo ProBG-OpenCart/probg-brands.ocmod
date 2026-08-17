@@ -1,0 +1,39 @@
+<section id="{{ instance_id }}" class="probg-brands probg-brands--{{ layout_mode }}" style="--probg-brands-cols-desktop:{{ columns_desktop }};--probg-brands-cols-tablet:{{ columns_tablet }};--probg-brands-cols-mobile:{{ columns_mobile }};" aria-label="{{ heading_title }}">
+  {% if show_title %}
+    <h2 class="probg-brands__title">{{ heading_title }}</h2>
+  {% endif %}
+
+  {% if layout_mode == 'carousel' %}
+    <div class="probg-brands__carousel" data-probg-brands-carousel data-autoplay="{{ carousel_autoplay }}" data-interval="{{ carousel_interval }}" data-loop="{{ carousel_loop }}">
+      <button type="button" class="probg-brands__nav probg-brands__nav--prev" data-probg-brands-prev aria-label="{{ text_previous }}">
+        <span aria-hidden="true">&#10094;</span>
+      </button>
+      <div class="probg-brands__viewport">
+        <div class="probg-brands__track">
+          {% for brand in brands %}
+            <a class="probg-brands__item" href="{{ brand.href }}" title="{{ brand.name }}">
+              <span class="probg-brands__logo-wrap">
+                <img class="probg-brands__logo" src="{{ brand.thumb }}" alt="{{ brand.name }}" width="{{ brand.width }}" height="{{ brand.height }}" loading="lazy" decoding="async" />
+              </span>
+              {% if show_name %}<span class="probg-brands__name">{{ brand.name }}</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+      <button type="button" class="probg-brands__nav probg-brands__nav--next" data-probg-brands-next aria-label="{{ text_next }}">
+        <span aria-hidden="true">&#10095;</span>
+      </button>
+    </div>
+  {% else %}
+    <div class="probg-brands__grid">
+      {% for brand in brands %}
+        <a class="probg-brands__item" href="{{ brand.href }}" title="{{ brand.name }}">
+          <span class="probg-brands__logo-wrap">
+            <img class="probg-brands__logo" src="{{ brand.thumb }}" alt="{{ brand.name }}" width="{{ brand.width }}" height="{{ brand.height }}" loading="lazy" decoding="async" />
+          </span>
+          {% if show_name %}<span class="probg-brands__name">{{ brand.name }}</span>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
