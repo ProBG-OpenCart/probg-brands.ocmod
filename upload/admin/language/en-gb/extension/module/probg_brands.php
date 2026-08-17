@@ -17,6 +17,7 @@ $_['text_name_order'] = 'Name';
 
 $_['entry_name'] = 'Module name';
 $_['entry_title'] = 'Title';
+$_['entry_description'] = 'Description';
 $_['entry_show_title'] = 'Show title';
 $_['entry_manufacturer_mode'] = 'Brand source';
 $_['entry_manufacturers'] = 'Brands';
