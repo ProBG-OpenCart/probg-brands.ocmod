@@ -15,6 +15,7 @@ class ControllerExtensionModuleProbgBrands extends Controller {
         $store_id = (int)$this->config->get('config_store_id');
         $language_id = (int)$this->config->get('config_language_id');
         $manufacturer_mode = isset($setting['manufacturer_mode']) && $setting['manufacturer_mode'] === 'all' ? 'all' : 'selected';
+        $manufacturer_ids = $this->normaliseManufacturerIds(isset($setting['manufacturer_ids']) ? $setting['manufacturer_ids'] : array());
         $only_with_products = !isset($setting['only_with_products']) || !empty($setting['only_with_products']);
         $hide_without_image = !isset($setting['hide_without_image']) || !empty($setting['hide_without_image']);
         $image_width = $this->normaliseDimension(isset($setting['image_width']) ? $setting['image_width'] : 180, 180);
@@ -22,10 +23,9 @@ class ControllerExtensionModuleProbgBrands extends Controller {
         $limit = isset($setting['limit']) ? max(0, min(1000, (int)$setting['limit'])) : 0;
 
         $manufacturers = array();
+        $use_selected_manufacturers = $manufacturer_mode === 'selected' && !empty($manufacturer_ids);
 
-        if ($manufacturer_mode === 'selected') {
-            $manufacturer_ids = $this->normaliseManufacturerIds(isset($setting['manufacturer_ids']) ? $setting['manufacturer_ids'] : array());
-
+        if ($use_selected_manufacturers) {
             foreach ($manufacturer_ids as $manufacturer_id) {
                 $manufacturer_info = $this->model_catalog_manufacturer->getManufacturer($manufacturer_id);
 
