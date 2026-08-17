@@ -20,8 +20,9 @@ Current development version: **0.1.0**
 - optional filtering to manufacturers with active products in the current store;
 - optional hiding of manufacturers without a logo;
 - optional brand name below the logo;
-- multilingual module title;
+- multilingual module title and description;
 - optional title display;
+- description is displayed only when populated for the current language;
 - configurable logo width and height;
 - optional brand limit;
 - separate desktop, tablet and mobile column counts;
@@ -40,6 +41,12 @@ Current development version: **0.1.0**
 4. Install **ProBG Brands**.
 5. Create and save a module instance.
 6. Add it to **Design → Layouts → Home**, for example in `Content Top` or `Content Bottom`.
+
+## Title and description
+
+Each active language can have its own **Title** and **Description**. The title can be disabled with the **Show title** setting. The description is rendered below the title only when text is available for the current language.
+
+The description is stored as plain text and is safely escaped by Twig without HTML interpretation.
 
 ## Brand source
 
