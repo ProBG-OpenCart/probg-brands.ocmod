@@ -4,7 +4,12 @@
 }
 
 .probg-brands__title {
+  margin: 0 0 12px;
+}
+
+.probg-brands__description {
   margin: 0 0 20px;
+  white-space: pre-line;
 }
 
 .probg-brands__grid {
