@@ -8,6 +8,14 @@ The module is intended primarily for the home page, but it can be assigned to an
 
 Current development version: **0.1.0**
 
+## Installation package
+
+The ready-to-install package for **Extensions → Installer** is:
+
+`probg-brands.ocmod.zip`
+
+The archive contains the `upload/` directory at its root and is generated automatically from the current module source files.
+
 ## Features
 
 - uses standard OpenCart manufacturers without duplicating brand data;
@@ -35,7 +43,7 @@ Current development version: **0.1.0**
 
 ## Installation
 
-1. Build `probg-brands.ocmod.zip` with the `upload/` directory at the ZIP root.
+1. Download `probg-brands.ocmod.zip` from the repository.
 2. Upload it from **Extensions → Installer**.
 3. Open **Extensions → Extensions → Modules**.
 4. Install **ProBG Brands**.
@@ -96,6 +104,12 @@ The following interfaces used by the module were verified:
 The module does not rely on APIs or structures introduced only in OpenCart 3.0.3.9, so the current implementation is architecturally compatible with **OpenCart 3.0.3.7**.
 
 A real installation and storefront test on each officially supported version is still required before a stable release.
+
+## Support development
+
+If this module is useful to you and you would like to support its development:
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-Revolut-0075EB?style=for-the-badge&logo=revolut&logoColor=white)](https://revolut.me/vtotev)
 
 ## License
 
