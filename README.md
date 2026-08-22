@@ -127,6 +127,12 @@ Carousel режимът е реализиран с чист JavaScript и под
 
 Преди stable release остава реален install/frontend тест върху чиста инсталация на всяка официално поддържана версия.
 
+## Подкрепа
+
+Ако модулът ви е полезен и искате да подкрепите разработката:
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-Revolut-0075EB?style=for-the-badge&logo=revolut&logoColor=white)](https://revolut.me/vtotev)
+
 ## Лиценз
 
 Copyright © ProBG.
